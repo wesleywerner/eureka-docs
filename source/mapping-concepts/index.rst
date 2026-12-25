@@ -124,7 +124,7 @@ Click on :kbd:`Edit -> Rotate Object` or press :kbd:`F4` to show the rotate dial
 
 
 Rotate with the mouse
-^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^
 
 You can rotate sectors, lines or vertices with the mouse, by holding :kbd:`Ctrl+r` and moving the mouse cursor toward or away from the center of your selection.
 

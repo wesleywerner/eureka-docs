@@ -20,10 +20,11 @@ Doom Engine
 You will need a Doom source port to play-test your maps. Here are a couple of options you can browse:
 
 * `Chocolate Doom <https://www.chocolate-doom.org>`_ - accurately reproduces the experience of Doom as it was played in the 1990s. A safe option for testing your maps.
-* `PrBoom <http://prboom.sourceforge.net/>`_ - an advanced engine with fine-grained control over options controlling compatibility levels. This port is the standard for recording and playing of demos.
+* `DSDA-Doom <https://github.com/dsda-org/dsda-doom>`_ - an advanced engine with fine-grained control over options controlling compatibility levels. This port is the standard for recording and playing of demos.
 * `Crispy Doom <https://fabiangreffrath.github.io/crispy-doom>`_ - a minimalist engine with few extra features.
-* `GZDoom <https://gzdoom.drdteam.org/>`_ - an advanced and moddable engine with many features, including newer and non-standard features. You should not base your map's compatibility off this port alone.
+* `UZDoom <https://zdoom.org/index>`_ - a very advanced and moddable engine with many features, including newer and non-standard.
 * `Eternity Engine <https://eternity.youfailit.net/wiki/Main_Page>`_ - another advanced and moddable engine, designed in particular for backwards compatibility with less advanced engines while still adding new features.
+* `Woof! <https://fabiangreffrath.github.io/woof/>`_ - another moddable engine based on the classic MBF port with many quality of life improvements and cross-port features.
 
 Windows
 -------
@@ -56,10 +57,10 @@ If your Linux is running on X11 instead of Wayland, also add:
     $ apt install libpango1.0-dev libxft-dev
 
 These are needed for proper font rendering and unicode support.
-      
+
 You may need to prepend these commands with ``sudo`` in case of "permission denied" errors.
 
-The main user interface library, FLTK, will be downloaded during build, unless you add ``-DUSE_SYSTEM_FLTK=ON`` to the ``cmake`` command line. This will require a suitable ``libfltk`` installation, which may be ``libfltk-dev``, ``libfltk1.3-dev`` or ``libfltk1.4-dev``. Beware that if the maximum available system version of FLTK is 1.3, the application may behave incorrectly.
+The main user interface library, FLTK, will be downloaded during build. NOTE: since 2026/12/25, the ``USE_SYSTEM_FLTK`` option has been removed, due to necessary bug fixes in FLTK made since its latest (at the time of writing) official release.
 
 Now start making the binary. First, make sure you are in the extracted source code folder.
 
@@ -85,14 +86,6 @@ This will create a new ``build`` directory under the source code folder. Inside 
 The ``-DCMAKE_BUILD_TYPE=Release`` ensures that what you produce will run at the best performance, and ``-DFLTK_GRAPHICS_CAIRO=ON`` (needed on X11) fixes some graphics issues with FLTK which may happen otherwise. It may not be required on every system. ``..`` means to tell ``cmake`` to load the information from the parent directory, which should be the one containing the source code, as extracted from GitHub.
 
 If you get any errors of packages not found, try finding them via ``apt search`` followed by a key part of their name, then install them. If given multiple choices, pick the ones ending with ``-dev``.
-
-If instead you opt to use a system-installed FLTK, do this instead:
-
-::
-
-    $ cmake -DUSE_SYSTEM_FLTK=ON ..
-
-No Cairo specification is used in this case, because the system installed FLTK may have already been configured with it.
 
 Now run ``make`` to perform the actual compilation:
 
